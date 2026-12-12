@@ -59,6 +59,18 @@
             <artifactId>langchain4j-google-genai</artifactId>
         </dependency>
 
+        <!-- Lecture des documents PDF -->
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j-document-parser-apache-tika</artifactId>
+        </dependency>
+
+        <!-- Modele local d'embeddings -->
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j-embeddings-all-minilm-l6-v2</artifactId>
+        </dependency>
+
     </dependencies>
 
     <build>
