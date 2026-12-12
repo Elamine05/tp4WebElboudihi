@@ -24,6 +24,7 @@ import dev.langchain4j.rag.query.router.QueryRouter;
 import dev.langchain4j.service.AiServices;
 import dev.langchain4j.store.embedding.EmbeddingStore;
 import dev.langchain4j.store.embedding.inmemory.InMemoryEmbeddingStore;
+import dev.langchain4j.rag.query.transformer.CompressingQueryTransformer;
 
 import jakarta.enterprise.context.Dependent;
 
@@ -87,6 +88,11 @@ public class LlmClient implements Serializable {
 
         RetrievalAugmentor retrievalAugmentor =
                 DefaultRetrievalAugmentor.builder()
+                        .queryTransformer(
+                                CompressingQueryTransformer.builder()
+                                        .chatModel(model)
+                                        .build()
+                        )
                         .queryRouter(queryRouter)
                         .build();
 
